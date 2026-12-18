@@ -11,6 +11,7 @@ import { Card,CardAction,CardContent,CardDescription,CardFooter,CardHeader,CardT
 import { Tabs,TabsContent,TabsList,TabsTrigger } from '@radix-ui/react-tabs';
 import { Avatar,AvatarImage,AvatarFallback } from '@radix-ui/react-avatar';
 import { Link } from 'wouter';
+import { VibeLoop } from '@/components/vibe/VibeLoop';
 
 
 /**
@@ -58,9 +59,9 @@ export default function Home() {
 	const [activeTab, setActiveTab] = useState('about');
 	
 	return (
-		<div className="min-h-screen bg-black overflow-hidden select-none">
+		<div className="min-h-screen bg-black overflow-x-hidden select-none">
 			{/* Hero Section with FallingPattern */}
-			<section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
+			<section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden py-4 sm:py-8">
 				{/* Animated Background Pattern */}
 				<div className="absolute inset-0 z-0">
 					<FallingPattern
@@ -73,42 +74,53 @@ export default function Home() {
 					/>
 				</div>
 
+				<div className="relative z-11 flex w-full max-w-[1100px] flex-col items-center gap-3 px-3 sm:gap-6 sm:px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-center lg:gap-10 lg:px-8">
+				{/* nando vibing com o Bro (loop renderizado da cena do esquete) */}
+				<motion.div
+					className="w-full max-w-[500px] lg:max-w-none lg:flex-1"
+					initial={{ opacity: 0, y: 30 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.8, delay: 0.5 }}
+				>
+					<VibeLoop className="h-[170px] w-full sm:h-[300px] lg:h-[560px]" />
+				</motion.div>
+
 				{/* Hero Content */}
 				<motion.div
-					className="relative z-11 text-center px-4 sm:px-6 lg:px-8 w-[500px] min-w-[300px] mx-auto"
+					className="relative text-center w-full max-w-[500px] min-w-[300px] lg:w-[460px] lg:flex-none"
 					initial={{ opacity: 0, y: 30 }}
 					animate={{ opacity: 1, y: 0 }}
 					transition={{ duration: 0.8, delay: 0.3 }}
 				>
 					<Tabs value={tabFromQuery? tabFromQuery : activeTab} onValueChange={setActiveTab} className="w-full">
 						<TabsList className='bg-black rounded-md p-1 border-[1px] border-[#00FF00]'>
-							<TabsTrigger value="about" className='m-2' onClick={tabFromQuery ? () => setTabFromQuery("") : undefined}>Home</TabsTrigger>
+							<TabsTrigger value="about" className='m-1 text-sm sm:m-2 sm:text-base' onClick={tabFromQuery ? () => setTabFromQuery("") : undefined}>Home</TabsTrigger>
 							{/* <TabsTrigger value="shop" className='m-2' onClick={tabFromQuery ? () => setTabFromQuery("") : undefined}>Stash Kit</TabsTrigger> */}
 						</TabsList>
-						<br />
+						<div className='h-2 sm:h-4' />
 						<TabsContent value="about">
-							<Card>
-								<CardHeader>
-									<CardTitle>I'm nandooxz</CardTitle>
-									<CardDescription>Producer / Beatmaker</CardDescription>
+							<Card className='gap-3 py-4 sm:gap-6 sm:py-6'>
+								<CardHeader className='px-4 sm:px-6'>
+									<CardTitle className='text-sm sm:text-base'>I'm nandooxz</CardTitle>
+									<CardDescription className='text-xs sm:text-sm'>Producer / Beatmaker</CardDescription>
 									<CardAction>
 										<Avatar>
-											<AvatarImage src="https://i.imgur.com/LTnGtl5.png" className='size-11 rounded-4xl'/>
+											<AvatarImage src="https://i.imgur.com/LTnGtl5.png" className='size-9 rounded-4xl sm:size-11'/>
 											<AvatarFallback>CN</AvatarFallback>
 										</Avatar>
 									</CardAction>
 								</CardHeader>
-								<CardContent className='flex flex-col gap-2'>
-									<a href={'https://www.beatstars.com/prodnandooxz'} target={'_blank'}><Button className='w-full bg-red-700 hover:bg-red-950 border-red-700 border-[1px] p-6 text-white'><svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="#ffffff"><path fill="#fff" d="m17.217 11.996l-3.308 1.079v3.478l-2.052-2.818l-3.309 1.079l2.043-2.818l-2.043-2.819l3.31 1.08l2.05-2.819v3.487zm0 0v7.277H6.854V4.584h10.363zl4.585-1.49v-7.67L19.135 0H2.198v24h16.92l2.684-2.685v-7.83z"/></svg> BEATSTARS</Button></a>
-									<a href={'https://kits.nandooxz.com'} target={'_blank'}><Button className='w-full hover:bg-purple-700 bg-black border-purple-700 border-[1px] p-6 text-white'><img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1jt6h9vms151c9631denkdl15od1f.jpg" alt="Stash Kit Cover" className="w-[32px] rounded-md"/> STASH KIT</Button></a>
+								<CardContent className='flex flex-col gap-1.5 px-4 sm:gap-2 sm:px-6'>
+									<a href={'https://www.beatstars.com/prodnandooxz'} target={'_blank'}><Button className='w-full bg-red-700 hover:bg-red-950 border-red-700 border-[1px] h-10 px-4 text-xs sm:h-9 sm:p-6 sm:text-sm text-white'><svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 24 24" fill="#ffffff"><path fill="#fff" d="m17.217 11.996l-3.308 1.079v3.478l-2.052-2.818l-3.309 1.079l2.043-2.818l-2.043-2.819l3.31 1.08l2.05-2.819v3.487zm0 0v7.277H6.854V4.584h10.363zl4.585-1.49v-7.67L19.135 0H2.198v24h16.92l2.684-2.685v-7.83z"/></svg> BEATSTARS</Button></a>
+									<a href={'https://kits.nandooxz.com'} target={'_blank'}><Button className='w-full hover:bg-purple-700 bg-black border-purple-700 border-[1px] h-10 px-4 text-xs sm:h-9 sm:p-6 sm:text-sm text-white'><img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1jt6h9vms151c9631denkdl15od1f.jpg" alt="Stash Kit Cover" className="w-[24px] rounded-md sm:w-[32px]"/> STASH KIT</Button></a>
 									{SOCIALS.map((social) => (
-											<a href={social.url} target={'_blank'}><Button style={{ color: social.color }} className='w-full bg-black hover:bg-black hover:border-[#00ff005d] border-transparent border-[1px] p-6'>{social.icon} {social.name}</Button></a>
+											<a href={social.url} target={'_blank'}><Button style={{ color: social.color }} className='w-full bg-black hover:bg-black hover:border-[#00ff005d] border-transparent border-[1px] h-10 px-4 text-xs sm:h-9 sm:p-6 sm:text-sm'>{social.icon} {social.name}</Button></a>
 										)
 									)}
 									{/* <Button onClick={() => {tabFromQuery ? setTabFromQuery("") : undefined; setActiveTab("shop");}} className='w-full bg-black hover:bg-black hover:border-[#00ff005d] border-transparent border-[1px] p-6 text-white'>Go to Shop <ArrowRight /></Button> */}
 								</CardContent>
-								<CardFooter>
-									<span className='text-gray-600'>&copy; {new Date().getFullYear()} nandooxz</span>
+								<CardFooter className='px-4 sm:px-6'>
+									<span className='text-xs text-gray-600 sm:text-sm'>&copy; {new Date().getFullYear()} nandooxz</span>
 								</CardFooter>
 
 							</Card>
@@ -163,13 +175,14 @@ export default function Home() {
 							</Card>
 						</TabsContent> */}
 					</Tabs>
-					<br />
+					<div className='h-2 sm:h-4' />
 					<Link href="/privacy-policy">
-							<a className="text-gray-400 hover:text-lime-500 transition-colors text-sm">
+							<a className="text-gray-400 hover:text-lime-500 transition-colors text-xs sm:text-sm">
 								Privacy Policy
 							</a>
 					</Link>
 				</motion.div>
+				</div>
 			</section>
 		</div>
 	);
